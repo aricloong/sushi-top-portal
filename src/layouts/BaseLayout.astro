@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Sushi.top — The Elite Brand Ecosystem for Premium Sushi Culture & Digital Craft'
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{title} | Sushi.top</title>
+  <meta name="description" content={description}/>
+  <meta property="og:title" content={`${title} | Sushi.top`}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:type" content="website"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <a href="/" class="logo">
+          <div class="logo-symbol">S</div>
+          <span class="logo-text">Sushi.top</span>
+        </a>
+        <nav class="header-links">
+          <a href="#ecosystem" class="header-link">生态版图</a>
+          <a href="#vision" class="header-link">品牌愿景</a>
+          <a href="#contact" class="header-link">合作交流</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-brand-logo">
+            <div class="logo-symbol" style="width:24px;height:24px;font-size:0.65rem;">S</div>
+            <span>Sushi.top</span>
+          </div>
+          <p class="footer-desc">
+            以结构化数据与高端美学，重塑数字时代的寿司文化。<br/>
+            The ultimate benchmark for premium sushi digital assets.
+          </p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>品牌生态</h4>
+            <nav>
+              <a href="https://omatoro.com" target="_blank" class="footer-link">OmaToro 社区</a>
+              <a href="#ecosystem" class="footer-link">Otoro 专题</a>
+              <a href="#ecosystem" class="footer-link">Itamae 板前</a>
+              <a href="#ecosystem" class="footer-link">Sake 博物馆</a>
+            </nav>
+          </div>
+          <div class="footer-col">
+            <h4>联络合作</h4>
+            <nav>
+              <a href="mailto:hello@sushi.top" class="footer-link">hello@sushi.top</a>
+              <a href="#" class="footer-link">生态加入申请</a>
+              <a href="#" class="footer-link">媒体与投资联络</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© {new Date().getFullYear()} Sushi.top. All rights reserved.</p>
+        <p class="footer-design">Premium Minimalist / Crafted for Elite Gastronomy</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
